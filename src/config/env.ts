@@ -31,6 +31,7 @@ const envSchema = z.object({
   CORS_ORIGINS: z
     .string()
     .default('http://localhost:5173,http://localhost:3000'),
+  FRONTEND_URL: z.string().optional().default(''),
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default(isProd ? 'none' : 'lax'),
   COOKIE_DOMAIN: z.string().optional().default(''),
   SEED_DEMO_DATA: z
@@ -49,7 +50,10 @@ if (!parsed.success) {
 export const env = {
   ...parsed.data,
   isProduction: parsed.data.NODE_ENV === 'production',
-  allowedOrigins: parsed.data.CORS_ORIGINS.split(',')
+  allowedOrigins: [
+    ...parsed.data.CORS_ORIGINS.split(','),
+    ...(parsed.data.FRONTEND_URL ? parsed.data.FRONTEND_URL.split(',') : []),
+  ]
     .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean),
 };

@@ -5,11 +5,13 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "typecheck": "tsc --noEmit",
-    "build": "node scripts/prepare-db.mjs && npx prisma generate && tsc",
-    "build:render": "node scripts/prepare-db.mjs && npx prisma generate && npx prisma db push --skip-generate && tsc",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "build": "npx prisma generate && node ./node_modules/typescript/bin/tsc",
+    "build:render": "npx prisma generate && npx prisma migrate deploy && node ./node_modules/typescript/bin/tsc",
     "start": "node dist/server.js",
-    "db:setup": "node scripts/prepare-db.mjs && npx prisma generate && npx prisma db push --skip-generate",
+    "db:generate": "npx prisma generate",
+    "db:deploy": "npx prisma migrate deploy",
+    "db:push": "npx prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "test": "tsx --test tests/security.test.ts"
   },

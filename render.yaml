@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: jahansaas-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:render
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://jahansaas.vercel.app
+      - key: CORS_ORIGINS
+        value: https://jahansaas.vercel.app
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: SEED_DEMO_DATA
+        value: "false"
